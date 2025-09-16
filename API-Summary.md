@@ -8,6 +8,14 @@
 - `fade-{direction}-{distance}` // direction + % distance
 - `fade-{direction}-{distance}-{distance}` // direction + % distance X, Y
 
+### Slide
+- `slide`
+- `slide-{direction}` // u, d, l, r, ul, ur, dl, dr
+- `slide-{distance}` // % distance (no opacity change)
+- `slide-{distance}-{distance}` // % distance X, Y
+- `slide-{direction}-{distance}` // direction + % distance
+- `slide-{direction}-{distance}-{distance}` // direction + % distance X, Y
+
 ### Zoom In
 - `zoomin`
 - `zoomin-{direction}` // u, d, l, r, ul, ur, dl, dr
@@ -40,7 +48,7 @@
 - `split-word`
 - `split-letter`
 - `split-item`
-- `split-{animation}-{direction}` // animation: fade, zoomin, zoomout, flip
+- `split-{animation}-{direction}` // animation: fade, slide, zoomin, zoomout, flip
 - `split-{animation}-{direction}-{values}` // + custom values
 - `split-{animation}-{direction}-{values}-{values}`
 - `split-{animation}-{direction}-{values}-{values}-{values}`
@@ -116,7 +124,7 @@
 
 ```typescript
 type LoopType = 'mirror' | 'jump';
-type AnimationType = 'fade' | 'zoomin' | 'zoomout' | 'flip';
+type AnimationType = 'fade' | 'slide' | 'zoomin' | 'zoomout' | 'flip';
 type DirectionType = 'u' | 'd' | 'l' | 'r' | 'ul' | 'ur' | 'dl' | 'dr';
 
 export interface USALDefaults {
