@@ -113,6 +113,8 @@
 - `ry±{value}` // rotateY degrees
 - `rz±{value}` // rotateZ degrees
 - `b±{value}` // blur rem
+- `g±{value}` // glow %
+- `w±{value}` // fontWeight 100-900
 - `p±{value}` // perspective rem
 
 ### Timeline Keyframes
@@ -123,9 +125,9 @@
 ## **TypeScript Types**
 
 ```typescript
-type LoopType = 'mirror' | 'jump';
-type AnimationType = 'fade' | 'slide' | 'zoomin' | 'zoomout' | 'flip';
-type DirectionType = 'u' | 'd' | 'l' | 'r' | 'ul' | 'ur' | 'dl' | 'dr';
+export type LoopType = 'mirror' | 'jump';
+export type AnimationType = 'fade' | 'zoomin' | 'zoomout' | 'flip' | 'slide';
+export type DirectionType = 'u' | 'd' | 'l' | 'r' | 'ul' | 'ur' | 'dl' | 'dr';
 
 export interface USALDefaults {
   animation?: AnimationType;
@@ -149,8 +151,8 @@ export interface USALConfig {
 export interface USALInstance {
   config(): USALConfig;
   config(newConfig: Partial<USALConfig>): USALInstance;
-  destroy(): Promise<void>; // use only extreme cases, the system is reactive even in shadowRoot
-  restart(): Promise<USALInstance>; // use only extreme cases, the system is reactive even in shadowRoot
+  destroy(): Promise<void>; //use only extreme cases, the system is reactive even in shadowRoot
+  restart(): Promise<USALInstance>; //use only extreme cases, the system is reactive even in shadowRoot
   initialized(): boolean;
   readonly version: string;
 }
